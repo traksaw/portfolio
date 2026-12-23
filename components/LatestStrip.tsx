@@ -10,7 +10,7 @@
 import { getWritingPosts, type WritingPost } from "@/lib/writing"
 import { getLatestRepo, languageColor, type GitHubRepo } from "@/lib/github"
 import { getNextTalk, type Talk } from "@/lib/data"
-import { formatDate } from "@/lib/formatDate"
+import { formatDate, formatDateRange } from "@/lib/formatDate"
 
 // ── Helpers ──────────────────────────────────────────────
 
@@ -131,7 +131,7 @@ function TalkCard({ talk }: { talk: Talk }) {
         </p>
       )}
       <div className="mt-4 flex items-center gap-3 text-xs text-th-muted">
-        <span>{formatDate(talk.date)}</span>
+        <span>{formatDateRange(talk.date, talk.endDate)}</span>
         <span>{talk.venue}</span>
       </div>
       {talk.url && (
