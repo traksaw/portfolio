@@ -1,13 +1,16 @@
 import type { Metadata } from "next"
 
+import { pageMetadata } from "@/lib/site"
+
 import { PageHeader } from "@/components/ui/PageHeader"
 import { ProjectGrid } from "@/components/ProjectGrid"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
     "Full stack builds, creative collaborations, and community-driven tools by Waskar Paulino.",
-}
+  path: "/projects",
+})
 
 export default function ProjectsPage() {
   return (

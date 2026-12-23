@@ -1,13 +1,16 @@
 import type { Metadata } from "next"
 
+import { pageMetadata } from "@/lib/site"
+
 import { ButtonLink } from "@/components/ui/ButtonLink"
 import { PageHeader } from "@/components/ui/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Get in touch with Waskar Paulino for speaking inquiries, collaborations, or just to say hi.",
-}
+  path: "/contact",
+})
 
 export default function ContactPage() {
   return (
