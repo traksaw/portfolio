@@ -1,0 +1,30 @@
+# PostHog reverse proxy, done at Netlify's edge.
+#
+# The Next.js rewrites in next.config.ts did this job before, but on
+# Netlify every proxied event came back 400: Netlify changes request
+# headers on Next.js rewrites to external hosts, which PostHog's docs
+# list as a known cause. Netlify's own proxy rules (status 200) are the
+# fix PostHog recommends for Netlify:
+# https://posthog.com/docs/advanced/proxy/netlify
+#
+# Order matters: the asset rules must come before the catch-all.
+# Netlify only works for this on a custom domain (waskarpaulino.com),
+# not on *.netlify.app deploy previews.
+
+[[redirects]]
+  from = "/ingest/static/*"
+  to = "https://us-assets.i.posthog.com/static/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ingest/array/*"
+  to = "https://us-assets.i.posthog.com/array/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ingest/*"
+  to = "https://us.i.posthog.com/:splat"
+  status = 200
+  force = true

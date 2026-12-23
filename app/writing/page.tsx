@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 
+import { pageMetadata } from "@/lib/site"
+
 import { getWritingPosts } from "@/lib/writing"
 import { formatDate } from "@/lib/formatDate"
 import { Badge } from "@/components/ui/Badge"
@@ -8,11 +10,12 @@ import { PageHeader } from "@/components/ui/PageHeader"
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Writing",
   description:
     "Essays and stories about founding a startup, building in public, and the creative process.",
-}
+  path: "/writing",
+})
 
 export default async function WritingPage() {
   const posts = await getWritingPosts()
@@ -67,7 +70,7 @@ export default async function WritingPage() {
                     href={post.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-th-accent"
+                    className="transition-colors hover:text-th-accent-text"
                   >
                     {post.title}
                   </a>

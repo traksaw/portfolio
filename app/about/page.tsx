@@ -1,14 +1,17 @@
 import type { Metadata } from "next"
+
+import { pageMetadata } from "@/lib/site"
 import Image from "next/image"
 
 import { ButtonLink } from "@/components/ui/ButtonLink"
 import { PageHeader } from "@/components/ui/PageHeader"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "From a bodega in Philly to Apple Genius to CTO -- the story of Waskar Paulino.",
-}
+  path: "/about",
+})
 
 export default function AboutPage() {
   return (

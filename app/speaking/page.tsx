@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 
+import { pageMetadata } from "@/lib/site"
+
 import { Badge } from "@/components/ui/Badge"
 import { ButtonLink } from "@/components/ui/ButtonLink"
 import { PageHeader } from "@/components/ui/PageHeader"
@@ -12,11 +14,12 @@ import { formatDateRange } from "@/lib/formatDate"
 // without waiting for the next deploy.
 export const revalidate = 86400
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Speaking",
   description:
     "Conference talks, panels, and workshops by Waskar Paulino on AI, creative coding, and startup leadership.",
-}
+  path: "/speaking",
+})
 
 function TalkItem({ talk }: { talk: Talk }) {
   return (
@@ -27,7 +30,7 @@ function TalkItem({ talk }: { talk: Talk }) {
             href={talk.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-th-accent"
+            className="transition-colors hover:text-th-accent-text"
           >
             {talk.title}
           </a>

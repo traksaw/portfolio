@@ -58,7 +58,7 @@ function ProcessCard({
             href={primaryHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-th-accent"
+            className="text-th-accent-text"
           >
             {primaryLabel} &rarr;
           </a>
@@ -81,7 +81,7 @@ function ProcessCard({
 export function ProcessStrip() {
   return (
     <section className="py-16">
-      <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-th-accent">
+      <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-th-accent-text">
         Built in Public
       </p>
       <div className="grid gap-6 md:grid-cols-2">

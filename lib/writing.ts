@@ -68,8 +68,26 @@ function truncate(text: string, max: number): string {
   return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut) + "\u2026"
 }
 
+// Lowercase, drop punctuation, collapse spaces, so "Code as a Canvas:
+// What…" and "code as a canvas what…" compare equal.
 function normalizeTitle(title: string): string {
-  return title.toLowerCase().trim()
+  return title
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "") // accents: "café" → "cafe"
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+}
+
+// Medium cross-posts of a Substack post use "Title: Subtitle" as one
+// title, while Substack keeps the subtitle in the description. So a
+// Substack post is known by its title alone and by title plus subtitle.
+function titleKeys(post: WritingPost): string[] {
+  const keys = [normalizeTitle(post.title)]
+  if (post.source === "substack" && post.summary) {
+    keys.push(normalizeTitle(`${post.title} ${post.summary}`))
+  }
+  return keys
 }
 
 // ── Feed parsing ─────────────────────────────────────────
@@ -123,15 +141,16 @@ export async function getWritingPosts(): Promise<WritingPost[]> {
   )
 
   // Deduplicate: Substack wins because it appears first in FEEDS
-  const seen = new Map<string, WritingPost>()
+  const seen = new Set<string>()
+  const unique: WritingPost[] = []
   for (const post of allPosts) {
-    const key = normalizeTitle(post.title)
-    if (!seen.has(key)) {
-      seen.set(key, post)
-    }
+    const keys = titleKeys(post)
+    if (keys.some((k) => seen.has(k))) continue
+    keys.forEach((k) => seen.add(k))
+    unique.push(post)
   }
 
-  return Array.from(seen.values()).sort((a, b) => {
+  return unique.sort((a, b) => {
     const ta = a.publishedAt ? new Date(a.publishedAt).getTime() : 0
     const tb = b.publishedAt ? new Date(b.publishedAt).getTime() : 0
     return tb - ta
