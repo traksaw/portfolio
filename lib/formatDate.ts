@@ -30,3 +30,18 @@ export function formatDate(iso: string): string {
     year: "numeric",
   })
 }
+
+/* Multi-day events: "Mar 22–25, 2027" within one month,
+ * otherwise "Mar 30, 2027 – Apr 2, 2027". */
+export function formatDateRange(start: string, end?: string): string {
+  if (!end || end === start) return formatDate(start)
+
+  const a = BARE_DATE_RE.exec(start)
+  const b = BARE_DATE_RE.exec(end)
+  if (a && b && a[1] === b[1] && a[2] === b[2]) {
+    const month = new Date(Number(a[1]), Number(a[2]) - 1, 1)
+      .toLocaleDateString("en-US", { month: "short" })
+    return `${month} ${Number(a[3])}\u2013${Number(b[3])}, ${a[1]}`
+  }
+  return `${formatDate(start)} \u2013 ${formatDate(end)}`
+}

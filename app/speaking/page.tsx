@@ -1,11 +1,16 @@
 import type { Metadata } from "next"
 
+import { Badge } from "@/components/ui/Badge"
 import { ButtonLink } from "@/components/ui/ButtonLink"
 import { PageHeader } from "@/components/ui/PageHeader"
 import { Section } from "@/components/ui/Section"
 import { SectionHeading } from "@/components/ui/SectionHeading"
-import { getNextTalk, talks, type Talk } from "@/lib/data"
-import { formatDate } from "@/lib/formatDate"
+import { getPastTalks, getUpcomingTalks, type Talk } from "@/lib/data"
+import { formatDateRange } from "@/lib/formatDate"
+
+// Re-render daily so a talk moves from Upcoming to Past on its own,
+// without waiting for the next deploy.
+export const revalidate = 86400
 
 export const metadata: Metadata = {
   title: "Speaking",
@@ -34,7 +39,8 @@ function TalkItem({ talk }: { talk: Talk }) {
         {talk.description}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-th-muted">
-        <span>{formatDate(talk.date)}</span>
+        {talk.format && <Badge>{talk.format}</Badge>}
+        <span>{formatDateRange(talk.date, talk.endDate)}</span>
         <span>{talk.venue}</span>
       </div>
     </article>
@@ -42,8 +48,8 @@ function TalkItem({ talk }: { talk: Talk }) {
 }
 
 export default function SpeakingPage() {
-  const nextTalk = getNextTalk()
-  const pastTalks = talks.filter((talk) => talk !== nextTalk)
+  const upcomingTalks = getUpcomingTalks()
+  const pastTalks = getPastTalks()
 
   return (
     <section className="mx-auto max-w-3xl py-16">
@@ -52,32 +58,29 @@ export default function SpeakingPage() {
         description="I speak about AI, creative coding, startup leadership, and building in public. Available for conference talks, panels, workshops, and podcast guest appearances."
       />
 
-      <Section>
-        <SectionHeading>Talks</SectionHeading>
-
-        {nextTalk && (
-          <div className="mt-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-th-accent">
-              Upcoming
-            </p>
-            <div className="mt-3">
-              <TalkItem talk={nextTalk} />
-            </div>
+      {upcomingTalks.length > 0 && (
+        <Section>
+          <SectionHeading>Upcoming</SectionHeading>
+          <div className="mt-6 space-y-6">
+            {upcomingTalks.map((talk) => (
+              <TalkItem key={`${talk.title}-${talk.date}`} talk={talk} />
+            ))}
           </div>
-        )}
+        </Section>
+      )}
 
-        {talks.length === 0 ? (
+      <Section>
+        <SectionHeading>Past Talks</SectionHeading>
+        {pastTalks.length === 0 ? (
           <p className="mt-4 text-th-muted">
             Talk list coming soon. Check back shortly.
           </p>
         ) : (
-          pastTalks.length > 0 && (
-            <div className={`space-y-6 ${nextTalk ? "mt-8" : "mt-6"}`}>
-              {pastTalks.map((talk) => (
-                <TalkItem key={`${talk.title}-${talk.date}`} talk={talk} />
-              ))}
-            </div>
-          )
+          <div className="mt-6 space-y-6">
+            {pastTalks.map((talk) => (
+              <TalkItem key={`${talk.title}-${talk.date}`} talk={talk} />
+            ))}
+          </div>
         )}
       </Section>
 
