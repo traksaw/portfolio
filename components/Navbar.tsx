@@ -28,6 +28,14 @@ export function Navbar() {
     setMenuOpen(false)
   }, [pathname])
 
+  // Escape closes the menu
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false) }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [menuOpen])
+
   // Prevent body scroll when menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : ""
@@ -91,6 +99,7 @@ export function Navbar() {
           className="relative z-50 flex h-10 w-10 items-center justify-center md:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           <div className="flex w-5 flex-col items-end gap-[5px]">
             <span
@@ -118,12 +127,19 @@ export function Navbar() {
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setMenuOpen(false)}
+        aria-hidden="true"
       />
 
       {/* Mobile menu panel */}
+      {/* Closed, the panel is off-screen but still in the page: `inert` keeps
+          its links out of the tab order and screen readers, `invisible`
+          hides it once the slide-out ends, and the shadow only shows while
+          open (it used to leak a gray strip down the right edge). */}
       <div
-        className={`fixed right-0 top-0 z-40 flex h-full w-72 flex-col bg-stone-950 shadow-2xl shadow-black/40 transition-transform duration-300 ease-out md:hidden ${
-          menuOpen ? "translate-x-0" : "translate-x-full"
+        id="mobile-menu"
+        inert={!menuOpen}
+        className={`fixed right-0 top-0 z-40 flex h-full w-72 flex-col bg-stone-950 transition-[transform,visibility] duration-300 ease-out md:hidden ${
+          menuOpen ? "visible translate-x-0 shadow-2xl shadow-black/40" : "invisible translate-x-full"
         }`}
       >
         <div className="flex flex-col gap-1 px-6 pt-24">
