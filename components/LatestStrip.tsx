@@ -74,7 +74,7 @@ function WritingCard({ post }: { post: WritingPost }) {
         {post.summary && <span>{readTime(post.summary)}</span>}
         <span>{platform}</span>
       </div>
-      <span className="mt-4 text-sm font-semibold text-th-accent">
+      <span className="mt-4 text-sm font-semibold text-th-accent-text">
         Read on {platform} &rarr;
       </span>
     </Card>
@@ -111,7 +111,7 @@ function CodeCard({ repo }: { repo: GitHubRepo }) {
           {repo.lastCommitMessage}
         </p>
       )}
-      <span className="mt-4 text-sm font-semibold text-th-accent">
+      <span className="mt-4 text-sm font-semibold text-th-accent-text">
         View on GitHub &rarr;
       </span>
     </Card>
@@ -135,7 +135,7 @@ function TalkCard({ talk }: { talk: Talk }) {
         <span>{talk.venue}</span>
       </div>
       {talk.url && (
-        <span className="mt-4 text-sm font-semibold text-th-accent">
+        <span className="mt-4 text-sm font-semibold text-th-accent-text">
           Details &rarr;
         </span>
       )}
@@ -187,7 +187,7 @@ export async function LatestStrip() {
 
   return (
     <section className="py-16">
-      <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-th-accent">
+      <p className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.2em] text-th-accent-text">
         Latest
       </p>
       <div className={gridClass}>{wrappedItems}</div>

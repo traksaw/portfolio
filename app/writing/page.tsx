@@ -67,7 +67,7 @@ export default async function WritingPage() {
                     href={post.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-th-accent"
+                    className="transition-colors hover:text-th-accent-text"
                   >
                     {post.title}
                   </a>

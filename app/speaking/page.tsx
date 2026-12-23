@@ -27,7 +27,7 @@ function TalkItem({ talk }: { talk: Talk }) {
             href={talk.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-th-accent"
+            className="transition-colors hover:text-th-accent-text"
           >
             {talk.title}
           </a>

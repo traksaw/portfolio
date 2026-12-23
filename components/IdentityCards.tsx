@@ -12,7 +12,7 @@ export function IdentityCards() {
             style={{ animationDelay: `${i * 150}ms` }}
           >
             {/* ── Lane label ── */}
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-th-accent">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-th-accent-text">
               {lane.label}
             </span>
 
